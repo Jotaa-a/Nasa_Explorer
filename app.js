@@ -1,7 +1,7 @@
 /**
  * CONFIGURACIÓN Y ESTADO
  */
-const API_KEY = "API KEY";
+const API_KEY = "nhEaed8pEjvbTE7GdIZLu3NEUpfDzIkA8hrlwaPn";
 const BASE_URL = "https://api.nasa.gov/planetary/apod";
 const gallery = document.getElementById("gallery");
 const statusContainer = document.getElementById("statusContainer");
@@ -91,6 +91,7 @@ function openModal(data) {
         </div>
     `;
     document.getElementById("modal").classList.add("active");
+    document.getElementById("modal").focus();
 }
 
 function closeModal() {
@@ -152,6 +153,35 @@ async function loadRange() {
     const data = await apiCall(`&start_date=${start}&end_date=${end}`);
     renderGallery(data.reverse());
 }
+
+async function loadRandom() {
+    const start = new Date("1995-06-16");
+    const today = new Date();
+    
+    // Fecha aleatoria 1
+    const randomDate1 = new Date(start.getTime() + Math.random() * (today - start));
+    // Fecha aleatoria 2 (7 días después de la primera)
+    const randomDate2 = new Date(randomDate1.getTime() + 30 * 24 * 60 * 60 * 1000);
+
+    const format = (d) => d.toISOString().split("T")[0];
+
+    document.getElementById("start").value = format(randomDate1);
+    document.getElementById("end").value = format(randomDate2);
+
+    gallery.dataset.view = "all";
+    const data = await apiCall(`&start_date=${format(randomDate1)}&end_date=${format(randomDate2)}`);
+    renderGallery(data);
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") closeModal();
+    });
+
+    document.getElementById("modal").addEventListener("click", function(e) {
+        if (e.target === this) closeModal();
+    });
+});
 
 // Carga inicial
 loadToday();
