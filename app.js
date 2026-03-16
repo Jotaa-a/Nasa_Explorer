@@ -1,7 +1,7 @@
 /**
  * CONFIGURACIÓN Y ESTADO
  */
-const API_KEY = "nhEaed8pEjvbTE7GdIZLu3NEUpfDzIkA8hrlwaPn";
+const API_KEY = "APIKEY";
 const BASE_URL = "https://api.nasa.gov/planetary/apod";
 const gallery = document.getElementById("gallery");
 const statusContainer = document.getElementById("statusContainer");
